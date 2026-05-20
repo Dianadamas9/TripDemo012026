@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Categoría</title>
+
+    <!-- Bootstrap LOCAL -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Crear Nueva Categoría</h2>
+
+    <form th:action="@{/categorias/save}" 
+          th:object="${categoria}" 
+          method="post"
+          class="card p-4 shadow">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" 
+                   th:field="*{nombre}" 
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <input type="text" 
+                   th:field="*{descripcion}" 
+                   class="form-control"
+                   required>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a th:href="@{/categorias/index}" 
+               class="btn btn-secondary">
+               Cancelar
+            </a>
+
+            <button type="submit" 
+                    class="btn btn-primary">
+                    Guardar
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

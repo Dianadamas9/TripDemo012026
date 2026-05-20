@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Página principal</title>
+</head>
+<body>
+	<h1 th:text="${mensaje}"></h1>
+	<h2 th:text="${mensaje2}"></h2>
+	
+	<ul>
+    <li th:each="app : ${apps}" th:text="${app}"></li>
+    </ul>
+	
+	
+	<h3> Hoy es: [[${fecha}]]</h3>
+</body>
+</html>

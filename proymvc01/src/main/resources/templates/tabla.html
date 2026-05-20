@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TripApp | Lista de Trips</title>
+
+    <!-- Bootstrap CSS LOCAL -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap/css/sticky-footer-navbar.css}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">TripApp</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/trips/index}">Trips</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-shrink-0">
+    <div class="container mt-5">
+
+        <h2 class="mb-4">Trips en El Salvador</h2>
+        <div th:if="${msg != null}" 
+          class="alert alert-success" 
+          th:text="${msg}">
+        </div>
+
+        <table class="table table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Fecha</th>
+                <th>Costo</th>
+                <th>Descripción</th>
+                <th>Destacado</th>
+                <th>Calificación</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="trip : ${trips}">
+                <td th:text="${trip.id}"></td>
+                <td th:text="${trip.nombre}"></td>
+                <td th:text="${trip.fecha}"></td>
+                <td th:text="${trip.costo}"></td>
+                <td th:text="${trip.descripcion}"></td>
+
+                <td>
+                    <span th:if="${trip.destacado == 1}"
+                          class="badge bg-success">Sí</span>
+                    <span th:unless="${trip.destacado == 1}"
+                          class="badge bg-danger">No</span>
+                </td>
+
+                <td th:text="${trip.calificacion}"
+                    th:classappend="${trip.calificacion >= 6} ? 'text-success' : 'text-danger'">
+                </td>
+
+                <!-- Imagen dinámica -->
+                <td>
+                    <img th:src="@{/images/{img}(img=${trip.imagen})}"
+                         width="90"
+                         class="img-thumbnail">
+                </td>
+
+                <!-- Acciones -->
+                <td>
+                    <a th:href="@{/trips/view/{id}(id=${trip.id})}"
+                       class="btn btn-sm btn-primary">
+                        Detalle
+                    </a>
+
+                    <a th:href="@{/trips/delete(id=${trip.id})}"
+                       class="btn btn-sm btn-danger">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <div class="container text-center">
+        <span class="text-muted">
+            © 2022 TripApp | Spring Boot | Demo Académico
+        </span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS LOCAL -->
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

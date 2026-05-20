@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Crear Trip</title>
+
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap/css/jumbotron.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap/css/sticky-footer-navbar.css}">
+    <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>Datos del Trip</h2>
+
+    <form th:action="@{/trips/save}" method="post" th:object="${trip}">
+
+        <!-- 🔴 ERRORES -->
+        <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label>Nombre</label>
+                <input type="text" class="form-control" th:field="*{nombre}">
+            </div>
+
+            <div class="col-md-9">
+                <label>Descripción</label>
+                <input type="text" class="form-control" th:field="*{descripcion}">
+            </div>
+        </div>
+
+        <br>
+
+        <!-- 🔥 NUEVO: CATEGORÍA -->
+        <div class="row">
+            <div class="col-md-4">
+                <label>Categoría</label>
+                <select class="form-control" th:field="*{categoria}">
+                    <option value="">Seleccione una categoría</option>
+                    <option th:each="cat : ${categorias}"
+                            th:value="${cat.id}"
+                            th:text="${cat.nombre}">
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Estatus</label>
+                <select class="form-control" th:field="*{estatus}">
+                    <option value="Creada">Creada</option>
+                    <option value="Aprobada">Aprobada</option>
+                    <option value="Eliminada">Eliminada</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label>Fecha</label>
+                <input type="text" class="form-control" th:field="*{fecha}" id="fecha">
+            </div>
+
+            <div class="col-md-3">
+                <label>Destacado</label><br>
+                <input type="radio" th:field="*{destacado}" value="1"> Sí
+                <input type="radio" th:field="*{destacado}" value="0"> No
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Costo</label>
+                <input type="text" class="form-control" th:field="*{costo}">
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-md-9">
+                <label><strong>Detalles</strong></label>
+                <textarea class="form-control" th:field="*{detalles}" id="detalles" rows="5"></textarea>
+            </div>
+        </div>
+
+        <br>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+
+    </form>
+</div>
+
+<!-- JS -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+<script>
+    $(function () {
+        $("#fecha").datepicker({dateFormat: 'dd-mm-yy'});
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Categorías</title>
+
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Lista de Categorías</h2>
+
+    <a th:href="@{/categorias/create}" 
+       class="btn btn-success mb-3">
+       Nueva Categoría
+    </a>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="cat : ${categorias}">
+                <td th:text="${cat.id}"></td>
+                <td th:text="${cat.nombre}"></td>
+                <td th:text="${cat.descripcion}"></td>
+
+                <td>
+                    <a th:href="@{/categorias/delete(id=${cat.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Seguro que deseas eliminar esta categoría?')">
+                       Eliminar
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

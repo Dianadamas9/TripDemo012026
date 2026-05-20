@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TripApp | Ofertas de Vacil en El Salvador</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" th:href="@{/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap/css/jumbotron.css}">
+    <link rel="stylesheet" th:href="@{/bootstrap/css/sticky-footer-navbar.css}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">TripApp</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/categorias/index}">Categorías</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/trips/index}">Trips</a>
+                    </li>
+                </ul>
+
+                <a class="btn btn-outline-light me-2" href="#">Ingresar</a>
+                <a class="btn btn-primary" href="#">Registrarse</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main role="main">
+
+    <!-- Jumbotron -->
+    <div class="jumbotron mt-5">
+        <div class="container">
+            <h3>Encuentra los mejores Trips en El Salvador</h3>
+            <p>Puedes buscar por descripción y categoría</p>
+
+            <form class="row g-2">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Escriba una búsqueda">
+                </div>
+
+                <div class="col-md-4">
+                    <select class="form-select">
+                        <option selected>Seleccione una categoría</option>
+                        <option>En la montaña</option>
+                        <option>En la ciudad</option>
+                        <option>En los pueblos</option>
+                        <option>En las playas</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Destacados -->
+    <div class="container">
+        <h2 class="fw-bold text-center">DESTACADOS</h2>
+        <hr>
+
+        <div class="row mb-4" th:each="trip : ${trips}">
+            <div class="col-md-3 text-center">
+                <img th:src="@{/images/{img}(img=${trip.imagen})}"
+                     class="img-fluid rounded"
+                     style="max-height:200px">
+            </div>
+
+            <div class="col-md-9">
+                <h2 th:text="${trip.nombre}">Nombre</h2>
+
+                <p>
+                    <strong>Publicado:</strong>
+                    <span th:text="${trip.fecha}">Fecha</span>
+                </p>
+
+                <p th:text="${trip.descripcion}">
+                    Descripción
+                </p>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/trips/view/{id}(id=${trip.id})}">
+                    Ver detalles
+                </a>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer mt-auto py-3 bg-light">
+    <div class="container text-center">
+        <span class="text-muted">
+            © 2022 TripApp | Spring Boot | Demo Académico
+        </span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>
